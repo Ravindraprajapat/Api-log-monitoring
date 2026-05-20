@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: #0a0e1a;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0f1629; }
+  ::-webkit-scrollbar-thumb { background: #1e2d4d; border-radius: 3px; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-dark-800 border border-dark-600 rounded-xl backdrop-blur-sm;
+    background: rgba(15, 22, 41, 0.8);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+  }
+  .btn-primary {
+    @apply px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-all duration-200 flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply px-4 py-2 bg-dark-600 hover:bg-dark-500 text-gray-300 rounded-lg font-medium transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full bg-dark-700 border border-dark-500 rounded-lg px-3 py-2 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors;
+  }
+  .status-healthy { @apply text-green-400 bg-green-400/10 border border-green-400/20; }
+  .status-warning { @apply text-yellow-400 bg-yellow-400/10 border border-yellow-400/20; }
+  .status-critical { @apply text-red-400 bg-red-400/10 border border-red-400/20; }
+  .status-unknown { @apply text-gray-400 bg-gray-400/10 border border-gray-400/20; }
+}
