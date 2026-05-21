@@ -1,6 +1,7 @@
 import cron from 'node-cron';
 import Api from '../models/Api.js';
 import { monitorApi } from '../services/monitorService.js';
+import { generateWeeklyReport } from '../utils/advancedAI.js';
 
 const activeJobs = new Map();
 
@@ -38,4 +39,10 @@ export const initAllMonitoringJobs = async () => {
   const apis = await Api.find({ active: true });
   apis.forEach(api => startMonitoringJob(api));
   console.log(`Initialized monitoring for ${apis.length} APIs`);
+
+  // Weekly report every Monday at 8am
+  cron.schedule('0 8 * * 1', async () => {
+    console.log('Generating weekly AI report...');
+    await generateWeeklyReport();
+  });
 };

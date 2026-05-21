@@ -7,6 +7,8 @@ import ApisPage from './pages/ApisPage';
 import LogsPage from './pages/LogsPage';
 import AlertsPage from './pages/AlertsPage';
 import AiInsightsPage from './pages/AiInsightsPage';
+import MLInsightsPage from './pages/MLInsightsPage';
+import LiveFlowPage from './pages/LiveFlowPage';
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
             <Route path="logs" element={<LogsPage />} />
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="ai-insights" element={<AiInsightsPage />} />
+            <Route path="ml-insights" element={<MLInsightsPage />} />
+            <Route path="live-flow" element={<LiveFlowPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -11,6 +11,7 @@ export const SocketProvider = ({ children }) => {
   const [recentAlerts, setRecentAlerts] = useState([]);
   const [recentLogs, setRecentLogs] = useState([]);
   const [aiInsights, setAiInsights] = useState([]);
+  const [liveFlows, setLiveFlows] = useState({});  // keyed by apiId
 
   useEffect(() => {
     socketRef.current = io('http://localhost:5000', { transports: ['websocket'] });
@@ -44,11 +45,21 @@ export const SocketProvider = ({ children }) => {
       });
     });
 
+    s.on('requestFlow', (flow) => {
+      setLiveFlows(prev => ({
+        ...prev,
+        [flow.apiId]: {
+          ...flow,
+          history: [...(prev[flow.apiId]?.history || []), flow].slice(-50),
+        },
+      }));
+    });
+
     return () => s.disconnect();
   }, []);
 
   return (
-    <SocketContext.Provider value={{ connected, liveMetrics, recentAlerts, recentLogs, aiInsights, socket: socketRef.current }}>
+    <SocketContext.Provider value={{ connected, liveMetrics, recentAlerts, recentLogs, aiInsights, liveFlows, socket: socketRef.current }}>
       {children}
     </SocketContext.Provider>
   );

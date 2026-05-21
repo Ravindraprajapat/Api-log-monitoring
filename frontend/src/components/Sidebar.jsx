@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { MdDashboard, MdApi, MdList, MdNotifications, MdPsychology, MdRadioButtonChecked } from 'react-icons/md';
+import { MdDashboard, MdApi, MdList, MdNotifications, MdPsychology, MdRadioButtonChecked, MdBubbleChart, MdAccountTree } from 'react-icons/md';
 import { useSocket } from '../context/SocketContext';
 
 const navItems = [
@@ -9,6 +8,8 @@ const navItems = [
   { to: '/logs', icon: MdList, label: 'Logs' },
   { to: '/alerts', icon: MdNotifications, label: 'Alerts' },
   { to: '/ai-insights', icon: MdPsychology, label: 'AI Insights' },
+  { to: '/ml-insights', icon: MdBubbleChart, label: 'ML & Flow' },
+  { to: '/live-flow', icon: MdAccountTree, label: 'Live Flow' },
 ];
 
 export default function Sidebar() {
